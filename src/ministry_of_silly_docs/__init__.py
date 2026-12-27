@@ -164,7 +164,8 @@ def keyword_counts(text):
     for k in KEYWORDS:  # longest first, so MUST NOT isn't also counted as MUST
         pat = r"(?<![A-Za-z])" + k.replace(" ", r"\s+") + r"(?![A-Za-z])"
         for m in re.finditer(pat, t):
-            before, after = t[max(0, m.start() - 1):m.start()], t[m.end():m.end() + 1]
+            before = t[max(0, m.start() - 1):m.start()]
+            after = t[m.end():m.end() + 2].lstrip(".,;:!?")[:1]  # "SHOULD." is still a mention
             (mentioned if before and after and before in QUOTES and after in QUOTES else used)[k] += 1
         t = re.sub(pat, " ", t)
     return +used, +mentioned

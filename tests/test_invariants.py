@@ -29,3 +29,6 @@ def test_quoted_mention_may_be_added():
 def test_quoted_mention_may_not_be_dropped():
     o = '"MUST" This word means an absolute requirement.'
     assert not invariants(o, "This word means an absolute requirement.")["pass"]
+
+def test_quoted_mention_with_inner_punctuation():
+    assert invariants(ORIG, ORIG + ' It has strong opinions about "SHOULD."')["pass"]
