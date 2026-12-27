@@ -28,7 +28,7 @@ And RFC 2119, the one that defines MUST:
 
 Every word of the spec is still there. The jokes ride in the prose instead of bolted on as
 footnotes, so you get the spec and the joke from the same sentence. Both runs, in full, with their
-reports: [`runs/2026-12-27/`](runs/2026-12-27/).
+reports: [`runs/2026-12-27/`](https://github.com/KohlJary/ministry-of-silly-docs/tree/main/runs/2026-12-27).
 
 ## How it was born
 
@@ -65,7 +65,7 @@ As a Claude Code plugin:
 Or the command line (stdlib Python; it drives models through [Claude Code](https://claude.com/claude-code)'s `claude -p`):
 
 ```
-pip install git+https://github.com/KohlJary/ministry-of-silly-docs
+pip install ministry-of-silly-docs
 ministry stamp spec.md            # translate + check + stamp → spec.silly.md
 ministry translate spec.md --level 3
 ministry check spec.md spec.silly.md
@@ -94,7 +94,7 @@ All three pass, you get the stamp. Anything fails, you get Form 27B/6 and the li
 
 ## Voices
 
-The humor is a swappable Markdown file of rules. The default, [`gremlin`](src/ministry_of_silly_docs/voices/gremlin.md),
+The humor is a swappable Markdown file of rules. The default, [`gremlin`](https://github.com/KohlJary/ministry-of-silly-docs/blob/main/src/ministry_of_silly_docs/voices/gremlin.md),
 is the house register: the joke is load-bearing (delete it and an argument should go with it), the
 savage part is that it's accurate, wonder is allowed out loud, swearing is a register and not a rule,
 and nobody gets punched down. Greg, the respectable sanded-down voice that protects itself instead
@@ -115,5 +115,5 @@ The fixtures are [RFC 1149](https://www.rfc-editor.org/rfc/rfc1149) (D. Waitzman
 [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) (S. Bradner, 1997), reproduced as published by
 the IETF. The silly versions are commentary on them. All credit for the bird goes to Waitzman.
 
-[Hippocratic License 3.0](LICENSE.md). Part of [Kohl's house](https://github.com/KohlJary).
+[Hippocratic License 3.0](https://github.com/KohlJary/ministry-of-silly-docs/blob/main/LICENSE.md). Part of [Kohl's house](https://github.com/KohlJary).
 *praise recess.* ☉ ⊖
