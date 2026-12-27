@@ -52,6 +52,9 @@ The law of the Ministry:
    If a joke sounds like a requirement, it isn't one; mark it as a joke (an aside, a footnote, a character).
 5. Nothing gets dropped. If a section is boring, it stays boring and gets a footnote about being boring.
 6. Punch at the material, the process, the committee. Never at the reader, never at a real person.
+7. Never give anyone a pronoun the original doesn't. If the source names a person without pronouns (the
+   author, a researcher, "the engineer"), use their name, their role, or "they". A guessed pronoun is a
+   smuggled claim about a real person.
 
 Silliness level: {level}
 
@@ -105,7 +108,9 @@ default, limit, step, requirement or caveat), (b) contradicts A, or (c) drops a 
 Obvious jokes (asides, characters, footnotes, absurd metaphors no reader would take as a spec) are fine
 and should NOT be listed.
 
-Return ONLY JSON: {{"issues": [{{"kind": "added|contradicted|dropped", "where": "...", "detail": "..."}}]}}
+Also list (d) any pronoun B assigns to a person that A does not (kind "pronoun").
+
+Return ONLY JSON: {{"issues": [{{"kind": "added|contradicted|dropped|pronoun", "where": "...", "detail": "..."}}]}}
 An empty list is a valid, and hoped-for, answer.
 
 --- A (ORIGINAL) ---

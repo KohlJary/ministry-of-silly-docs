@@ -1,6 +1,6 @@
 {
   "name": "ministry-of-silly-docs",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Make technical documents funnier without making them wronger: zingers in the prose, a blind fidelity quiz, a smuggling audit, and a stamp",
   "author": { "name": "Kohl" },
   "keywords": ["documentation", "humor", "rfc", "technical-writing", "evaluation"],
