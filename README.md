@@ -5,6 +5,8 @@
 
 **Make technical documents funnier without making them wronger.** And then *prove it.*
 
+It turns your boring ass papers into an sbemail. Every fact still checks out.
+
 Every spec ever written could be funnier. Nobody does it, because the second a joke touches a
 requirement, somebody downgrades a MUST to a SHOULD and a datacenter catches fire. So the Ministry
 doesn't just sillify your doc. It checks the silly version against the original, three ways, and
