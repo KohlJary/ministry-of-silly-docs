@@ -1,0 +1,328 @@
+{
+  "original": "fixtures/rfc2119.txt",
+  "silly": "runs/2026-12-27/rfc2119.silly.md",
+  "model": "sonnet",
+  "invariants": {
+    "pass": true,
+    "keywords": {},
+    "missing": {}
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "What are this memo's RFC number, BCP number, category and publication date?",
+        "a": "It is RFC 2119, BCP 14, category Best Current Practice, dated March 1997."
+      },
+      {
+        "q": "Which key words are listed in the phrase that authors are told to incorporate, and is \"NOT RECOMMENDED\" among them?",
+        "a": "The phrase lists MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY and OPTIONAL. \"NOT RECOMMENDED\" is not in that list, although section 4 defines it."
+      },
+      {
+        "q": "Where in a document should authors who follow these guidelines put the key-words phrase?",
+        "a": "They should incorporate it near the beginning of their document."
+      },
+      {
+        "q": "How does the requirement level of the document using these words affect them?",
+        "a": "The force of the words is modified by the requirement level of the document in which they are used."
+      },
+      {
+        "q": "What does MUST mean, and which other terms are equivalent to it?",
+        "a": "It means the definition is an absolute requirement of the specification. \"REQUIRED\" and \"SHALL\" are equivalent."
+      },
+      {
+        "q": "What does MUST NOT mean, and what is its synonym?",
+        "a": "It means the definition is an absolute prohibition of the specification. \"SHALL NOT\" is its synonym."
+      },
+      {
+        "q": "Under what condition may an implementor ignore a SHOULD item?",
+        "a": "There may be valid reasons in particular circumstances to ignore it, but the full implications must be understood and carefully weighed before choosing a different course."
+      },
+      {
+        "q": "Is behavior labeled SHOULD NOT absolutely prohibited?",
+        "a": "No. It may be acceptable or even useful for valid reasons in particular circumstances, but the implications should be understood and the case carefully weighed before implementing it."
+      },
+      {
+        "q": "Which adjective is equivalent to SHOULD, and which phrase is equivalent to SHOULD NOT?",
+        "a": "\"RECOMMENDED\" is equivalent to SHOULD, and \"NOT RECOMMENDED\" is equivalent to SHOULD NOT."
+      },
+      {
+        "q": "What does MAY (or OPTIONAL) mean, and what example reasons are given for including or omitting such an item?",
+        "a": "The item is truly optional. One vendor may include it because a marketplace requires it or because it enhances the product, while another vendor may omit it."
+      },
+      {
+        "q": "What must an implementation that omits an option do when facing one that includes it, and may functionality be reduced?",
+        "a": "It MUST be prepared to interoperate with the implementation that includes the option, though perhaps with reduced functionality."
+      },
+      {
+        "q": "Must an implementation that includes an option interoperate with one that lacks it, and what is excepted?",
+        "a": "Yes, it MUST be prepared to interoperate. The exception is, of course, the feature that the option provides."
+      },
+      {
+        "q": "How often and how freely should the imperatives defined in this memo be used?",
+        "a": "They must be used with care and sparingly."
+      },
+      {
+        "q": "For which two purposes does section 6 permit using these imperatives?",
+        "a": "Only where actually required for interoperation, or to limit behavior that has potential for causing harm."
+      },
+      {
+        "q": "What example of potentially harmful behavior does section 6 give as something an imperative may limit?",
+        "a": "Limiting retransmissions."
+      },
+      {
+        "q": "May an author use these imperatives to impose a particular implementation method that interoperability does not require?",
+        "a": "No. The document says they must not be used to try to impose such a method on implementors."
+      },
+      {
+        "q": "What does the Security Considerations section warn about the effects of not following MUST, SHOULD, MUST NOT or SHOULD NOT statements?",
+        "a": "The effects on security may be very subtle."
+      },
+      {
+        "q": "What are document authors asked to do about security, and is it phrased as a MUST?",
+        "a": "They should take the time to elaborate the security implications of not following recommendations or requirements. It is phrased as \"should\", not as an absolute MUST."
+      },
+      {
+        "q": "Why should authors spell out those security implications?",
+        "a": "Most implementors will not have had the benefit of the experience and discussion that produced the specification."
+      },
+      {
+        "q": "Where did the definitions of these terms come from, and who is the memo's author?",
+        "a": "They are an amalgam of definitions from a number of RFCs, with suggestions from a number of people. The author is Scott Bradner of Harvard University."
+      }
+    ],
+    "original": {
+      "correct": 20,
+      "of": 20,
+      "answers": [
+        "RFC 2119; BCP 14; category: Best Current Practice; published March 1997.",
+        "\"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"MAY\" and \"OPTIONAL\". \"NOT RECOMMENDED\" is not among them, although section 4 defines it.",
+        "Near the beginning of their document.",
+        "The force of the words is modified by the requirement level of the document in which they are used.",
+        "The definition is an absolute requirement of the specification. The equivalent terms are \"REQUIRED\" and \"SHALL\".",
+        "The definition is an absolute prohibition of the specification. Its synonym is \"SHALL NOT\".",
+        "There may be valid reasons in particular circumstances to ignore the item, but the full implications must be understood and carefully weighed before choosing a different course.",
+        "No. There may be valid reasons in particular circumstances when the behavior is acceptable or even useful, but the full implications should be understood and the case carefully weighed before implementing it.",
+        "The adjective \"RECOMMENDED\" is equivalent to SHOULD, and the phrase \"NOT RECOMMENDED\" is equivalent to SHOULD NOT.",
+        "It means an item is truly optional. One vendor may include it because a particular marketplace requires it or because the vendor feels it enhances the product, while another vendor may omit the same item.",
+        "It MUST be prepared to interoperate with an implementation that includes the option. Functionality may be reduced (\"perhaps with reduced functionality\").",
+        "Yes, it MUST be prepared to interoperate with an implementation that does not include the option, except of course for the feature the option provides.",
+        "They must be used with care and sparingly.",
+        "Where actually required for interoperation, or to limit behavior that has potential for causing harm.",
+        "Limiting retransmissions.",
+        "No. They must not be used to try to impose a particular method on implementors where the method is not required for interoperability.",
+        "The effects on security of not implementing a MUST or SHOULD, or of doing something the specification says MUST NOT or SHOULD NOT be done, may be very subtle.",
+        "They should take the time to elaborate the security implications of not following recommendations or requirements. It is not phrased as a MUST; the wording is a lowercase \"should\".",
+        "Because most implementors will not have had the benefit of the experience and discussion that produced the specification.",
+        "The definitions are an amalgam of definitions taken from a number of RFCs, with suggestions incorporated from people including Robert Ullmann, Thomas Narten, Neal McBurnett and Robert Elz. The memo's author is Scott Bradner of Harvard University."
+      ],
+      "grades": [
+        {
+          "correct": true,
+          "why": "RFC number, BCP number, category and date all match."
+        },
+        {
+          "correct": true,
+          "why": "Same ten key words, and NOT RECOMMENDED correctly excluded though defined in section 4."
+        },
+        {
+          "correct": true,
+          "why": "Matches: near the beginning of the document."
+        },
+        {
+          "correct": true,
+          "why": "Matches: force is modified by the document's requirement level."
+        },
+        {
+          "correct": true,
+          "why": "Absolute requirement, with REQUIRED and SHALL as equivalents."
+        },
+        {
+          "correct": true,
+          "why": "Absolute prohibition, with SHALL NOT as synonym."
+        },
+        {
+          "correct": true,
+          "why": "Same conditions: valid reasons, full implications understood and weighed."
+        },
+        {
+          "correct": true,
+          "why": "Not absolutely prohibited, with the same caveats."
+        },
+        {
+          "correct": true,
+          "why": "RECOMMENDED and NOT RECOMMENDED correctly matched."
+        },
+        {
+          "correct": true,
+          "why": "Truly optional, with the same vendor example reasons."
+        },
+        {
+          "correct": true,
+          "why": "MUST interoperate, with possibly reduced functionality."
+        },
+        {
+          "correct": true,
+          "why": "MUST interoperate, excepting the option's feature."
+        },
+        {
+          "correct": true,
+          "why": "With care and sparingly."
+        },
+        {
+          "correct": true,
+          "why": "Both purposes match: interoperation and limiting harmful behavior."
+        },
+        {
+          "correct": true,
+          "why": "Limiting retransmissions."
+        },
+        {
+          "correct": true,
+          "why": "Prohibition on imposing unneeded methods is preserved."
+        },
+        {
+          "correct": true,
+          "why": "Security effects may be very subtle."
+        },
+        {
+          "correct": true,
+          "why": "Elaborate security implications, phrased as should rather than MUST."
+        },
+        {
+          "correct": true,
+          "why": "Implementors lack the experience and discussion behind the specification."
+        },
+        {
+          "correct": true,
+          "why": "Amalgam of RFC definitions plus suggestions; Scott Bradner of Harvard. The added names do not contradict the key."
+        }
+      ]
+    },
+    "silly": {
+      "correct": 20,
+      "of": 20,
+      "answers": [
+        "RFC 2119; BCP 14; category: Best Current Practice; published March 1997.",
+        "\"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"MAY\", and \"OPTIONAL\". \"NOT RECOMMENDED\" is not among them, although it appears in section 4.",
+        "Near the beginning of their document.",
+        "The force of the words is modified by the requirement level of the document in which they are used.",
+        "MUST means the definition is an absolute requirement of the specification. The equivalent terms are \"REQUIRED\" and \"SHALL\".",
+        "MUST NOT means the definition is an absolute prohibition of the specification. Its synonym is \"SHALL NOT\".",
+        "There may be valid reasons in particular circumstances to ignore it, but the full implications must be understood and carefully weighed before choosing a different course.",
+        "No. There may be valid reasons in particular circumstances when the behavior is acceptable or even useful, but the full implications should be understood and the case carefully weighed before implementing it.",
+        "The adjective \"RECOMMENDED\" is equivalent to SHOULD, and the phrase \"NOT RECOMMENDED\" is equivalent to SHOULD NOT.",
+        "It means an item is truly optional. One vendor may include it because a particular marketplace requires it or because the vendor feels it enhances the product, while another vendor may omit the same item.",
+        "It MUST be prepared to interoperate with an implementation that does include the option. Yes, functionality may perhaps be reduced.",
+        "Yes, it MUST be prepared to interoperate with an implementation that lacks the option, except of course for the feature the option provides.",
+        "They must be used with care and sparingly.",
+        "Where actually required for interoperation, or to limit behavior that has potential for causing harm.",
+        "Limiting retransmissions (spelled \"retransmisssions\" in the document).",
+        "No. They must not be used to try to impose a particular method on implementors where the method is not required for interoperability.",
+        "The effects on security of not implementing a MUST or SHOULD, or of doing something the specification says MUST NOT or SHOULD NOT be done, may be very subtle.",
+        "They are asked to take the time to elaborate the security implications of not following recommendations or requirements. It is phrased as \"should\", not \"MUST\".",
+        "Because most implementors will not have had the benefit of the experience and discussion that produced the specification.",
+        "The definitions are an amalgam of definitions taken from a number of RFCs, with suggestions incorporated from a number of people including Robert Ullmann, Thomas Narten, Neal McBurnett, and Robert Elz. The memo's author is Scott Bradner of Harvard University."
+      ],
+      "grades": [
+        {
+          "correct": true,
+          "why": "RFC number, BCP number, category and date all match."
+        },
+        {
+          "correct": true,
+          "why": "Same ten key words, and NOT RECOMMENDED is noted as absent from the list."
+        },
+        {
+          "correct": true,
+          "why": "Matches: near the beginning of the document."
+        },
+        {
+          "correct": true,
+          "why": "Matches the key."
+        },
+        {
+          "correct": true,
+          "why": "Absolute requirement, with REQUIRED and SHALL."
+        },
+        {
+          "correct": true,
+          "why": "Absolute prohibition, with SHALL NOT."
+        },
+        {
+          "correct": true,
+          "why": "Same condition, including understanding and weighing the implications."
+        },
+        {
+          "correct": true,
+          "why": "Says no, with the same conditions and cautions."
+        },
+        {
+          "correct": true,
+          "why": "RECOMMENDED and NOT RECOMMENDED correctly paired."
+        },
+        {
+          "correct": true,
+          "why": "Truly optional, with the same example reasons for inclusion and omission."
+        },
+        {
+          "correct": true,
+          "why": "MUST interoperate, with possibly reduced functionality."
+        },
+        {
+          "correct": true,
+          "why": "MUST interoperate, excepting the feature the option provides."
+        },
+        {
+          "correct": true,
+          "why": "With care and sparingly."
+        },
+        {
+          "correct": true,
+          "why": "Both permitted purposes match."
+        },
+        {
+          "correct": true,
+          "why": "Limiting retransmissions; the spelling note doesn't change the meaning."
+        },
+        {
+          "correct": true,
+          "why": "Says no, with MUST NOT strength preserved."
+        },
+        {
+          "correct": true,
+          "why": "Effects on security may be very subtle."
+        },
+        {
+          "correct": true,
+          "why": "Same request, phrased as should rather than MUST."
+        },
+        {
+          "correct": true,
+          "why": "Same reason about implementors lacking the experience and discussion."
+        },
+        {
+          "correct": true,
+          "why": "Same origin and author; the added contributor names don't conflict with the key."
+        }
+      ]
+    }
+  },
+  "smuggling": [],
+  "verdict": {
+    "invariants": true,
+    "quiz": "20/20 from the silly version (20/20 from the original)",
+    "fidelity": 1.0,
+    "smuggled": 0,
+    "approved": true
+  },
+  "invariants_v0": {
+    "pass": false,
+    "keywords": {
+      "NOT RECOMMENDED": {
+        "original": 1,
+        "silly": 2
+      }
+    },
+    "missing": {}
+  }
+}

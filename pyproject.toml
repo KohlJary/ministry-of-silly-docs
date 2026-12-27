@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ministry-of-silly-docs"
+version = "0.1.0"
+description = "Make technical documents funnier without making them wronger. Every translation gets a blind fidelity check."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE.md" }
+authors = [{ name = "Kohl Jary" }]
+keywords = ["documentation", "humor", "rfc", "llm", "evaluation", "claude-code"]
+
+[project.scripts]
+ministry = "ministry_of_silly_docs:main"
+
+[project.urls]
+Repository = "https://github.com/KohlJary/ministry-of-silly-docs"
+
+[tool.setuptools.package-data]
+ministry_of_silly_docs = ["voices/*.md"]

@@ -1,0 +1,323 @@
+{
+  "original": "fixtures/rfc1149.txt",
+  "silly": "runs/2026-12-27/rfc1149.silly.md",
+  "model": "sonnet",
+  "invariants": {
+    "pass": true,
+    "keywords": {},
+    "missing": {}
+  },
+  "quiz": {
+    "questions": [
+      {
+        "q": "What status does the memo give this specification, and what are its distribution terms?",
+        "a": "It describes an experimental method and is an experimental, not recommended, standard. Distribution of the memo is unlimited."
+      },
+      {
+        "q": "Which kind of network is the specification primarily useful in?",
+        "a": "It is primarily useful in Metropolitan Area Networks."
+      },
+      {
+        "q": "How does the document characterize the delay, throughput and altitude of avian carrier service?",
+        "a": "Avian carriers can provide high delay, low throughput, and low altitude service."
+      },
+      {
+        "q": "What is the connection topology for a single carrier, and can multiple carriers be used together?",
+        "a": "Each carrier is limited to a single point-to-point path. Many carriers can be used without significant interference with each other, outside of early spring."
+      },
+      {
+        "q": "Why can many carriers coexist, and how is this contrasted with IEEE802.3?",
+        "a": "The carriers have a 3D ether space available to them, whereas IEEE802.3 uses a 1D ether."
+      },
+      {
+        "q": "What effect does the carriers' intrinsic collision avoidance system have, and is communication limited to line-of-sight?",
+        "a": "The collision avoidance system increases availability. Unlike some technologies such as packet radio, communication is not limited to line-of-sight distance."
+      },
+      {
+        "q": "Is connection-oriented service available, and on what topology is it usually based?",
+        "a": "It is available in some cities, usually based upon a central hub topology."
+      },
+      {
+        "q": "In what representation is the IP datagram written, on what medium, and how are octets separated?",
+        "a": "It is printed in hexadecimal on a small scroll of paper, with each octet separated by whitestuff and blackstuff."
+      },
+      {
+        "q": "How is the datagram attached to the carrier and its edges secured?",
+        "a": "The scroll is wrapped around one leg of the carrier, and a band of duct tape secures the datagram's edges."
+      },
+      {
+        "q": "What limits the bandwidth of an avian carrier?",
+        "a": "The bandwidth is limited to the leg length."
+      },
+      {
+        "q": "What is a typical MTU, and is the MTU fixed?",
+        "a": "A typical MTU is 256 milligrams. It is not fixed; the MTU is variable."
+      },
+      {
+        "q": "How does the MTU generally change as a carrier ages?",
+        "a": "Paradoxically, it generally increases with increased carrier age."
+      },
+      {
+        "q": "What procedure is followed when a datagram is received?",
+        "a": "The duct tape is removed and the paper copy of the datagram is optically scanned into an electronically transmittable form."
+      },
+      {
+        "q": "How can multiple types of service be provided, and what additional built-in property is mentioned?",
+        "a": "Multiple types of service can be provided with a prioritized pecking order. An additional built-in property is worm detection and eradication."
+      },
+      {
+        "q": "Why can the loss of a carrier be tolerated?",
+        "a": "Because IP only guarantees best effort delivery."
+      },
+      {
+        "q": "Does the document specify broadcasting, and what does it say about storms?",
+        "a": "Broadcasting is not specified. Storms can cause data loss."
+      },
+      {
+        "q": "How long does delivery retry persist?",
+        "a": "There is persistent delivery retry until the carrier drops."
+      },
+      {
+        "q": "What does the document say about audit trails?",
+        "a": "They are automatically generated and can often be found on logs and cable trays."
+      },
+      {
+        "q": "Is encryption required in all deployments?",
+        "a": "No. Security is not generally a problem in normal operation, but special measures (such as data encryption) must be taken when carriers are used in a tactical environment."
+      },
+      {
+        "q": "Does the document use formal uppercase MUST/SHOULD/MAY keywords, and how strong are its statements about datagram padding and tactical security?",
+        "a": "It uses no uppercase requirement keywords. Padding \"may be needed\", while special security measures \"must be taken\" in a tactical environment."
+      }
+    ],
+    "original": {
+      "correct": 20,
+      "of": 20,
+      "answers": [
+        "It describes an experimental method and is an experimental, not recommended standard. Distribution of the memo is unlimited.",
+        "Metropolitan Area Networks.",
+        "High delay, low throughput and low altitude.",
+        "Each carrier is limited to a single point-to-point path (used with standard carriers), but many carriers can be used without significant interference with each other, outside of early spring.",
+        "The carriers have a 3D ether space available to them, in contrast to the 1D ether used by IEEE802.3.",
+        "The intrinsic collision avoidance system increases availability. Communication is not limited to line-of-sight distance, unlike some network technologies such as packet radio.",
+        "Yes, connection-oriented service is available in some cities, usually based upon a central hub topology.",
+        "It is printed in hexadecimal on a small scroll of paper, with each octet separated by whitestuff and blackstuff.",
+        "The paper scroll is wrapped around one leg of the carrier, and a band of duct tape secures the datagram's edges.",
+        "The leg length.",
+        "A typical MTU is 256 milligrams. The MTU is not fixed; it is variable.",
+        "Paradoxically, it generally increases with increased carrier age.",
+        "The duct tape is removed and the paper copy of the datagram is optically scanned into an electronically transmittable form.",
+        "Through a prioritized pecking order. An additional built-in property is worm detection and eradication.",
+        "Because IP only guarantees best effort delivery. The document also notes that, with time, the carriers are self-regenerating.",
+        "Broadcasting is not specified. Storms can cause data loss.",
+        "Until the carrier drops.",
+        "Audit trails are automatically generated and can often be found on logs and cable trays.",
+        "No. Security is not generally a problem in normal operation, but special measures (such as data encryption) must be taken when avian carriers are used in a tactical environment.",
+        "It does not use formal uppercase MUST/SHOULD/MAY keywords. It says some datagram padding \"may be needed\", while for tactical environments special security measures \"must be taken\", with data encryption given as an example."
+      ],
+      "grades": [
+        {
+          "correct": true,
+          "why": "Matches: experimental method, not recommended standard, unlimited distribution."
+        },
+        {
+          "correct": true,
+          "why": "Same network type."
+        },
+        {
+          "correct": true,
+          "why": "High delay, low throughput, low altitude all match."
+        },
+        {
+          "correct": true,
+          "why": "Single point-to-point path and non-interference outside early spring both preserved; the added 'standard carriers' remark doesn't change the meaning."
+        },
+        {
+          "correct": true,
+          "why": "3D versus 1D ether contrast matches."
+        },
+        {
+          "correct": true,
+          "why": "Increased availability and not limited to line-of-sight, unlike packet radio."
+        },
+        {
+          "correct": true,
+          "why": "Available in some cities, usually central hub topology."
+        },
+        {
+          "correct": true,
+          "why": "Hexadecimal, small paper scroll, whitestuff and blackstuff separation all match."
+        },
+        {
+          "correct": true,
+          "why": "Wrapped around one leg, duct tape secures edges."
+        },
+        {
+          "correct": true,
+          "why": "Leg length is the limit."
+        },
+        {
+          "correct": true,
+          "why": "256 milligrams and variable MTU match."
+        },
+        {
+          "correct": true,
+          "why": "Generally increases with age."
+        },
+        {
+          "correct": true,
+          "why": "Tape removal and optical scanning into electronic form match."
+        },
+        {
+          "correct": true,
+          "why": "Prioritized pecking order and worm detection and eradication match."
+        },
+        {
+          "correct": true,
+          "why": "Best effort delivery reason matches; the extra self-regeneration note doesn't contradict the key."
+        },
+        {
+          "correct": true,
+          "why": "Broadcasting unspecified and storms cause data loss."
+        },
+        {
+          "correct": true,
+          "why": "Retry persists until the carrier drops."
+        },
+        {
+          "correct": true,
+          "why": "Automatically generated, found on logs and cable trays."
+        },
+        {
+          "correct": true,
+          "why": "Not required generally; special measures such as encryption are mandatory in tactical environments."
+        },
+        {
+          "correct": true,
+          "why": "No uppercase keywords, and 'may be needed' and 'must be taken' strengths are preserved."
+        }
+      ]
+    },
+    "silly": {
+      "correct": 20,
+      "of": 20,
+      "answers": [
+        "It is an experimental, not recommended standard. Distribution of the memo is unlimited.",
+        "Metropolitan Area Networks.",
+        "Avian carriers can provide high delay, low throughput and low altitude service.",
+        "Each carrier is limited to a single point-to-point path, used with standard carriers. Yes, many carriers can be used without significant interference with each other, except in early spring, when the carriers discover each other.",
+        "They have a 3D ether space available to them, in contrast to the 1D ether used by IEEE802.3.",
+        "The intrinsic collision avoidance system increases availability. Communication is not limited to line-of-sight distance, unlike some network technologies such as packet radio.",
+        "Yes, connection-oriented service is available in some cities, usually based upon a central hub topology.",
+        "It is printed in hexadecimal on a small scroll of paper, with each octet separated by whitestuff and blackstuff.",
+        "The scroll of paper is wrapped around one leg of the avian carrier, and a band of duct tape secures the datagram's edges.",
+        "The leg length.",
+        "A typical MTU is 256 milligrams. It is not fixed; the MTU is variable.",
+        "It generally increases with increased carrier age.",
+        "The duct tape is removed and the paper copy of the datagram is optically scanned into an electronically transmittable form.",
+        "Multiple types of service can be provided with a prioritized pecking order. An additional built-in property is worm detection and eradication.",
+        "Because IP only guarantees best effort delivery. The document also says the carriers are self-regenerating with time.",
+        "No, broadcasting is not specified. Storms can cause data loss.",
+        "Delivery retry persists until the carrier drops.",
+        "Audit trails are automatically generated and can often be found on logs and cable trays.",
+        "No. Security is not generally a problem in normal operation; special measures such as data encryption must be taken when avian carriers are used in a tactical environment.",
+        "No, it does not use formal uppercase MUST/SHOULD/MAY keywords. It says some datagram padding \"may be needed\", and that special measures (such as data encryption) \"must be taken\" in a tactical environment."
+      ],
+      "grades": [
+        {
+          "correct": true,
+          "why": "Same status (experimental, not recommended) and unlimited distribution."
+        },
+        {
+          "correct": true,
+          "why": "Matches: Metropolitan Area Networks."
+        },
+        {
+          "correct": true,
+          "why": "High delay, low throughput, low altitude all match."
+        },
+        {
+          "correct": true,
+          "why": "Single point-to-point path per carrier and non-interference outside early spring match; extra detail doesn't contradict the key."
+        },
+        {
+          "correct": true,
+          "why": "3D ether versus IEEE802.3's 1D ether."
+        },
+        {
+          "correct": true,
+          "why": "Increased availability and no line-of-sight limit, contrasted with packet radio."
+        },
+        {
+          "correct": true,
+          "why": "Available in some cities, usually on a central hub topology."
+        },
+        {
+          "correct": true,
+          "why": "Hexadecimal, small paper scroll, whitestuff and blackstuff separators."
+        },
+        {
+          "correct": true,
+          "why": "Wrapped around one leg, edges secured with duct tape."
+        },
+        {
+          "correct": true,
+          "why": "Leg length limits bandwidth."
+        },
+        {
+          "correct": true,
+          "why": "256 milligrams typical, variable MTU."
+        },
+        {
+          "correct": true,
+          "why": "Generally increases with carrier age."
+        },
+        {
+          "correct": true,
+          "why": "Tape removed and paper copy optically scanned into transmittable form."
+        },
+        {
+          "correct": true,
+          "why": "Prioritized pecking order and worm detection and eradication."
+        },
+        {
+          "correct": true,
+          "why": "Best-effort delivery reason matches; the self-regeneration remark is an added detail that doesn't conflict."
+        },
+        {
+          "correct": true,
+          "why": "Broadcasting not specified; storms can cause data loss."
+        },
+        {
+          "correct": true,
+          "why": "Retry persists until the carrier drops."
+        },
+        {
+          "correct": true,
+          "why": "Automatically generated, often found on logs and cable trays."
+        },
+        {
+          "correct": true,
+          "why": "Not required generally; MUST-strength special measures in tactical environments preserved."
+        },
+        {
+          "correct": true,
+          "why": "No uppercase keywords; 'may be needed' and 'must be taken' strengths match."
+        }
+      ]
+    }
+  },
+  "smuggling": [],
+  "verdict": {
+    "invariants": true,
+    "quiz": "20/20 from the silly version (20/20 from the original)",
+    "fidelity": 1.0,
+    "smuggled": 0,
+    "approved": true
+  },
+  "invariants_v0": {
+    "pass": true,
+    "keywords": {},
+    "missing": {}
+  }
+}
