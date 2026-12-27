@@ -3,7 +3,8 @@
 
   ministry translate FILE [--out OUT] [--level 1|2|3]   sillify a document
   ministry check ORIGINAL SILLY [--questions N]          is it still the same document?
-  ministry stamp ORIGINAL [--level N]                    translate, then check, then stamp it
+  ministry stamp ORIGINAL [--level N]                    audit, translate, check, stamp
+  ministry audit FILE                                    judge the jokes already in the piece
 
 The zingers go into the prose itself, and every fact, number, requirement, keyword and line of code
 in the original survives, in order. The joke rides on the meaning, never in place of it. `check` measures that
@@ -58,6 +59,14 @@ The law of the Ministry:
 
 Silliness level: {level}
 
+The audit of jokes already in the document (follow it):
+{audit}
+- In "dense" or "saturated" sections, add little or nothing; never stack a joke on a joke.
+- Every joke marked GOLD stays exactly as written. Don't reword it, don't explain it, don't step on it.
+- Never echo, extend or call back to a joke the audit marked "cut". Leave every existing joke as written;
+  cutting the author's jokes is the author's call, not yours.
+- Don't write new jokes that make claims the document can't back.
+
 Voice:
 {voice}
 
@@ -66,6 +75,38 @@ If the input is a plain-text RFC, drop the page headers and footers ("[Page N]",
 everything else.
 
 --- ORIGINAL DOCUMENT ---
+{doc}
+"""
+
+AUDIT = """You are the Ministry of Silly Docs' auditor. Before anyone adds a joke to this document, judge the
+jokes that are already in it.
+
+The test: a joke is load-bearing if deleting it would delete an argument with it. The savage part of a
+good joke is that it's accurate.
+
+Your first job is protecting the gold. A cautious reader will want to cut the boldest jokes; that's
+usually the wrong call. A joke that compresses the document's real argument into something nobody will
+forget is the most valuable sentence in the piece, even (especially) if it's outrageous.
+
+Find every joke, zinger, bit, pun, running gag and comic aside. For each, give a verdict:
+- "gold": load-bearing AND memorable: the line a reader will quote. Locked; nobody rewrites it.
+- "keep": it carries a claim the document makes. Name the claim.
+- "sharpen": it carries a claim but blurs it, or the wording undersells it. Say how.
+- "cut": it sits on no claim. Deleting it loses nothing but the laugh.
+- "receipt": it's a factual or predictive claim dressed as a joke, with no evidence in the document (a
+  number, a prediction, a "studies show"). If the document's own argument supports it, it can still be
+  gold: say so, and suggest the source or footnote that would back it. Never recommend cutting a joke
+  just because it's bold.
+
+Also rate each section's joke density: "none", "light", "dense" (jokes in most paragraphs), or "saturated"
+(jokes stacked on jokes, the bit is the section).
+
+Return ONLY JSON:
+{{"jokes": [{{"section": "...", "quote": "exact short quote", "verdict": "gold|keep|sharpen|cut|receipt",
+  "claim": "the claim it carries, or empty", "why": "one line"}}],
+ "sections": [{{"section": "...", "density": "none|light|dense|saturated"}}]}}
+
+--- DOCUMENT ---
 {doc}
 """
 
@@ -223,9 +264,18 @@ def quiz(orig, silly, n):
     return {"questions": qs, **scores}
 
 
-def check(orig_path, silly_path, n=20, out=None):
+def gold_lines(a):
+    return [j["quote"] for j in (a or {}).get("jokes", []) if j.get("verdict") == "gold" and j.get("quote")]
+
+
+def check(orig_path, silly_path, n=20, out=None, gold=()):
     orig, silly = Path(orig_path).read_text(), Path(silly_path).read_text()
     inv = invariants(orig, silly)
+    norm = lambda t: re.sub(r"\s+", " ", t)
+    lost = [g for g in gold if norm(g) in norm(orig) and norm(g) not in norm(silly)]
+    if lost:
+        inv["missing"]["gold jokes"] = lost
+        inv["pass"] = False
     q = quiz(orig, silly, n)
     smug = ask_json(SMUGGLE.format(a=orig, b=silly), "issues")
     result = {"original": str(orig_path), "silly": str(silly_path), "model": MODEL,
@@ -275,8 +325,46 @@ def load_voice(v):
     return p.read_text()
 
 
-def translate(path, level=2, voice=None):
-    return claude(TRANSLATE.format(level=LEVELS[level], voice=load_voice(voice), doc=Path(path).read_text())).strip() + "\n"
+def audit_full(path):
+    doc = Path(path).read_text()
+    for _ in range(2):
+        m = re.search(r"\{.*\}", claude(AUDIT.format(doc=doc)), re.S)
+        if not m:
+            continue
+        try:
+            j = json.loads(m.group())
+            return {"jokes": j.get("jokes", []), "sections": j.get("sections", [])}
+        except Exception:
+            continue
+    raise RuntimeError("audit returned no JSON")
+
+
+def audit_brief(a):
+    lines = [f"- {s['section']}: {s['density']}" for s in a.get("sections", [])]
+    flagged = [f"- {j['verdict'].upper()} ({j['section']}): \"{j['quote']}\"" for j in a.get("jokes", [])
+               if j.get("verdict") in ("gold", "cut")]
+    return "Section density:\n" + ("\n".join(lines) or "- (no jokes found)") + \
+        ("\nFlagged jokes:\n" + "\n".join(flagged) if flagged else "")
+
+
+def print_audit(a):
+    order = {"gold": 0, "receipt": 1, "sharpen": 2, "cut": 3, "keep": 4}
+    counts = collections.Counter(j.get("verdict") for j in a["jokes"])
+    print(f"{len(a['jokes'])} jokes already in the piece: " +
+          ", ".join(f"{counts[k]} {k}" for k in ("gold", "keep", "sharpen", "receipt", "cut") if counts[k]))
+    for j in sorted(a["jokes"], key=lambda j: order.get(j.get("verdict"), 9)):
+        if j.get("verdict") == "keep":
+            continue
+        print(f"  {j['verdict'].upper():8} {j['section']}: \"{j['quote']}\"  ({j.get('why', '')})")
+    dense = [s["section"] for s in a.get("sections", []) if s.get("density") in ("dense", "saturated")]
+    if dense:
+        print("  dense or saturated (the Ministry adds little here): " + "; ".join(dense))
+
+
+def translate(path, level=2, voice=None, audit_report=None):
+    a = audit_report if audit_report is not None else audit_full(path)
+    return claude(TRANSLATE.format(level=LEVELS[level], voice=load_voice(voice), audit=audit_brief(a),
+                                   doc=Path(path).read_text())).strip() + "\n"
 
 
 def silly_path_for(path):
@@ -292,12 +380,19 @@ def main(argv=None):
     c = sub.add_parser("check", help="measure whether the silly version still says the same thing")
     c.add_argument("original"); c.add_argument("silly"); c.add_argument("--questions", type=int, default=20)
     c.add_argument("--json", help="write the full report here")
-    s = sub.add_parser("stamp", help="translate, check, and stamp the result")
+    au = sub.add_parser("audit", help="judge the jokes already in a document (keep, sharpen, cut, receipt)")
+    au.add_argument("file"); au.add_argument("--json", help="write the full audit here")
+    s = sub.add_parser("stamp", help="audit, translate, check, and stamp the result")
     s.add_argument("file"); s.add_argument("--out"); s.add_argument("--voice", help="voice name in voices/ or a file (default gremlin)"); s.add_argument("--level", type=int, default=2, choices=[1, 2, 3])
     s.add_argument("--questions", type=int, default=20); s.add_argument("--json")
     a = ap.parse_args(argv)
 
-    if a.cmd == "translate":
+    if a.cmd == "audit":
+        r = audit_full(a.file)
+        if a.json:
+            Path(a.json).write_text(json.dumps(r, indent=2))
+        print_audit(r)
+    elif a.cmd == "translate":
         out = Path(a.out) if a.out else silly_path_for(a.file)
         out.write_text(translate(a.file, a.level, a.voice)); print(out)
     elif a.cmd == "check":
@@ -306,8 +401,11 @@ def main(argv=None):
         sys.exit(0 if r["verdict"]["approved"] else 1)
     elif a.cmd == "stamp":
         out = Path(a.out) if a.out else silly_path_for(a.file)
-        out.write_text(translate(a.file, a.level, a.voice))
-        r = check(a.file, out, a.questions, a.json or str(out.with_suffix(".check.json")))
+        au = audit_full(a.file)
+        out.with_suffix(".audit.json").write_text(json.dumps(au, indent=2))
+        print_audit(au)
+        out.write_text(translate(a.file, a.level, a.voice, au))
+        r = check(a.file, out, a.questions, a.json or str(out.with_suffix(".check.json")), gold_lines(au))
         out.write_text(stamp_text(r["verdict"]) + "\n\n" + out.read_text())
         print(out); print_verdict(r)
         sys.exit(0 if r["verdict"]["approved"] else 1)

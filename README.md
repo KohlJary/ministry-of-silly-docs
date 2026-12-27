@@ -76,6 +76,15 @@ ministry check spec.md spec.silly.md
 Levels: **1** is a raised eyebrow, forwardable to your manager. **2** (default) gets a recurring cast
 and running jokes. **3** is Full Ministry.
 
+## The audit comes first
+
+Before the Ministry adds a single joke, `ministry audit` judges the ones already in the piece: **gold**
+(load-bearing and quotable, locked verbatim; the stamp fails if one goes missing), **keep**, **sharpen**,
+**receipt** (a claim dressed as a joke: add a source, never an automatic cut), or **cut** (sits on no
+claim). Its first job is protecting the gold, because a careful reader always wants to cut the boldest
+line, and the boldest line is usually the point. The translator stays out of dense sections and never
+stacks a joke on a joke. Cutting the author's jokes is the author's call; the audit only recommends.
+
 ## The three gates
 
 Elena's requirement, implemented: fidelity is measured independently of style.

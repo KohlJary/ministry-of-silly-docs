@@ -1,5 +1,5 @@
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).parents[1] / "src"))
-from ministry_of_silly_docs import invariants, keyword_counts
+from ministry_of_silly_docs import invariants, keyword_counts, gold_lines
 
 ORIG = "Clients MUST NOT send more than 3 retries. Servers SHOULD wait 250 ms. See `retry_max` and EMB-012 at https://x.test/a."
 
@@ -32,3 +32,7 @@ def test_quoted_mention_may_not_be_dropped():
 
 def test_quoted_mention_with_inner_punctuation():
     assert invariants(ORIG, ORIG + ' It has strong opinions about "SHOULD."')["pass"]
+
+def test_gold_lines_picked():
+    a = {"jokes": [{"verdict": "gold", "quote": "a mirror with a subscription"}, {"verdict": "cut", "quote": "meh"}]}
+    assert gold_lines(a) == ["a mirror with a subscription"]
